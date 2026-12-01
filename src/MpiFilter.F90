@@ -54,8 +54,7 @@ contains
       type (MpiFilter) :: f
       integer, intent(in) :: communicator
       integer, optional, intent(in) :: root
-      integer :: root_, myRank
-      integer :: ier
+      integer :: root_
 
       f%communicator = communicator
 
@@ -64,12 +63,7 @@ contains
       else  
          root_ = 0
       end if
-      f%root = root_
-      
-      f%shouldFilter = .false.
-      call MPI_Comm_rank(communicator, myRank, ier)
-      
-      if (myRank == root_) f%shouldFilter = .true.
+      call f%set_root(root_)
       
    end function newMpiFilter
 
@@ -127,8 +121,13 @@ contains
    subroutine set_root(this, root)
       class (MpiFilter) :: this
       integer, intent(in) :: root
+      integer :: myRank, ier
 
       this%root = root
+
+      ! do_filter only reads shouldFilter, so it must track the root.
+      call MPI_Comm_rank(this%communicator, myRank, ier)
+      this%shouldFilter = (myRank == root)
       
    end subroutine set_root
 
