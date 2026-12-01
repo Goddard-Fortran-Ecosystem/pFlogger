@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `MpiFilter` `set_root` now changes which rank passes records; before, the root was recorded but filtering still used the root given at construction.
+
 ## [1.19.1] - 2026-09-11
 
 ### Added

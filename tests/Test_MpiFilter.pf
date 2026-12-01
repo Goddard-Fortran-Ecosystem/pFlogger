@@ -51,4 +51,68 @@ contains
    end subroutine Test_MpiFilter_withRank
 
 
+   @test
+   subroutine Test_MpiFilter_set_root_to_own_rank()
+      use mpi
+      integer :: comm
+      type (MpiFilter) :: f
+      type (LogRecord) :: record
+
+      comm = 12345
+      call initLogRecord(record, 'A', INFO, 'some message')
+
+      call set_mpi_rank(1)
+      f = MpiFilter(comm)
+      @assertFalse(f%do_filter(record))
+
+      call f%set_root(1)
+      @assertEqual(1, f%get_root())
+      @assertTrue(f%do_filter(record))
+
+   end subroutine Test_MpiFilter_set_root_to_own_rank
+
+   @test
+   subroutine Test_MpiFilter_set_root_to_other_rank()
+      use mpi
+      integer :: comm
+      type (MpiFilter) :: f
+      type (LogRecord) :: record
+
+      comm = 12345
+      call initLogRecord(record, 'A', INFO, 'some message')
+
+      call set_mpi_rank(0)
+      f = MpiFilter(comm)
+      @assertTrue(f%do_filter(record))
+
+      call f%set_root(1)
+      @assertEqual(1, f%get_root())
+      @assertFalse(f%do_filter(record))
+
+   end subroutine Test_MpiFilter_set_root_to_other_rank
+
+   @test
+   subroutine Test_MpiFilter_set_root_copy_and_equal()
+      use mpi
+      integer :: comm
+      type (MpiFilter) :: f, g
+      type (LogRecord) :: record
+
+      comm = 12345
+      call initLogRecord(record, 'A', INFO, 'some message')
+
+      call set_mpi_rank(1)
+      f = MpiFilter(comm)
+      call f%set_root(1)
+
+      g = f
+      @assertEqual(1, g%get_root())
+      @assertTrue(g%do_filter(record))
+      @assertTrue(f%equal(g))
+      @assertTrue(f%equal(MpiFilter(comm, root=1)))
+      @assertFalse(f%equal(MpiFilter(comm, root=0)))
+
+   end subroutine Test_MpiFilter_set_root_copy_and_equal
+
+
 end module Test_MpiFilter
