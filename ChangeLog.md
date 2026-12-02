@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- CI now uses the shared reusable workflows in [ci-workflows](https://github.com/Goddard-Fortran-Ecosystem/ci-workflows) (gfortran 14/15 on Ubuntu 24.04 and macOS 15/26, ifx 2025.3, Nvidia build-only, LLVM Flang 23, Windows gfortran/ifx). Removed the now-unused `tools/` CI scripts.
+
 ### Fixed
 
 - `MpiFilter` `set_root` now changes which rank passes records; before, the root was recorded but filtering still used the root given at construction.
