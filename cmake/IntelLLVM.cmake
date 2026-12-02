@@ -5,6 +5,7 @@ if(WIN32)
   set(save_temps "-Qsave-temps")
   set(SUPPRESS_LINE_LENGTH_WARNING "-Qdiag-disable:5268")
   set(cpp "-fpp")
+  set(stand "-stand:f08")
 else()
   set(no_optimize "-O0")
   set(check_all "-check nouninit")
@@ -12,6 +13,7 @@ else()
   set(save_temps "-save-temps")
   set(SUPPRESS_LINE_LENGTH_WARNING "-diag-disable 5268")
   set(cpp "-cpp")
+  set(stand "-stand f08")
 endif()
 if(CMAKE_Fortran_COMPILER_VERSION VERSION_GREATER_EQUAL 2025.2 AND CMAKE_Fortran_COMPILER_VERSION VERSION_LESS 2025.3)
 
@@ -45,7 +47,7 @@ exec \"${cpp_exe}\" -P -traditional-cpp -undef \"$@\"
   endif()
 endif()
 
-set (CMAKE_Fortran_FLAGS_RELEASE "${cpp} -O3 -free -stand f08 ${SUPPRESS_LINE_LENGTH_WARNING}")
+set (CMAKE_Fortran_FLAGS_RELEASE "${cpp} -O3 -free ${stand} ${SUPPRESS_LINE_LENGTH_WARNING}")
 set (CMAKE_Fortran_FLAGS_DEBUG   "${cpp} ${no_optimize} ${debug_info} -traceback \
-      ${check_all} -free -stand f08 ${save_temps} ${SUPPRESS_LINE_LENGTH_WARNING}")
+      ${check_all} -free ${stand} ${save_temps} ${SUPPRESS_LINE_LENGTH_WARNING}")
 

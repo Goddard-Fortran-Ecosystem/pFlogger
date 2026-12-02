@@ -22,4 +22,5 @@ jobs:
     with:
       gfe-deps: "gFTL gFTL-shared fArgParse pFUnit yaFyaml"
       mpi: true
-      nvidia: true
+      # NVHPC cannot compile yaFyaml_ConfigBuilder.F90 (S-1232 generic TBP resolution)
+      nvidia: false
