@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- CI now uses the shared reusable workflows in [ci-workflows](https://github.com/Goddard-Fortran-Ecosystem/ci-workflows) (gfortran 14/15 on Ubuntu 24.04 and macOS 15/26, ifx 2025.3, LLVM Flang 23, Windows gfortran/ifx). Removed the now-unused `tools/` CI scripts.
+- CI now uses the shared reusable workflows in [ci-workflows](https://github.com/Goddard-Fortran-Ecosystem/ci-workflows) (Linux, macOS, Intel, Flang and Windows; see that repo for the current matrix). Removed the now-unused `tools/` CI scripts.
 
 ### Fixed
 
