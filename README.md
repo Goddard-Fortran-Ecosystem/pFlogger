@@ -144,6 +144,30 @@ E.g., if an application manages a pool of 1000 processes in a 10 x 10 x 10 topol
 process (3,4,1) might be much more informative than the global rank "143".  (OK - the conversion would be much more confusing if I'd 
 chosen a topology that did not involve factors of 10.)
 
+# Supported compilers
+
+pFlogger follows the compiler policy of
+[gFTL](https://github.com/Goddard-Fortran-Ecosystem/gFTL#supported-compilers),
+which it builds on; the canonical text will be the GFE repository's
+`COMPILER_SUPPORT.md`.
+
+| Compiler | Tested (in CI) | Supported (in the window, not in CI) | Best effort |
+|---|---|---|---|
+| gfortran | 14, 15, 16 (Linux, macOS; Windows with 15) | | 13 (warns at configure) |
+| Intel ifx | 2025.3 (Linux and Windows) | the other releases of the 3 most recent years (2024, 2025, 2026) | older releases |
+| LLVM flang | 23 (Linux and macOS) | | older releases |
+| NAG | | used internally only, so there is no window | |
+| NVHPC | | | build only in CI (beta) |
+
+* Dropping a compiler takes two releases: the first warns at configure
+  time, the next one makes configure fail.  Use
+  `-DPFLOGGER_ALLOW_UNSUPPORTED_COMPILER=ON` to configure anyway.
+* gfortran 12 and older are known-bad (gFTL's v2 container copies are
+  wrong), so configure fails.
+* ifort is no longer supported; use ifx.
+* ifx 2026.1 is known-bad for gFTL and is not used in CI; configure does
+  not refuse it.
+
 # Known issues
 
 1. GFortran as of 11.2 still sometimes fails to capture lengths of strings when they are stored in unlimited polymorphic entitien (i.e. CLASS(*)).  As such users are cautioned to wrap an string arguments (beyond the message arg itself) to log methods with an explicit String wrapper.  E.g., rather than

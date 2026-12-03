@@ -20,7 +20,7 @@
 # ------------------------------------------------------------------------ #
 cmake_minimum_required (VERSION 3.24)
 project (PFLOGGER
-  VERSION 1.19.1
+  VERSION 1.20.0
   LANGUAGES Fortran)
 
 set (CMAKE_MODULE_PATH
@@ -56,6 +56,9 @@ include(${CMAKE_Fortran_COMPILER_ID} RESULT_VARIABLE found)
 if(NOT found)
   message( FATAL_ERROR "Unrecognized Fortran compiler. Please use Intel (ifort), GCC (gfortran), or NAG (nagfor).")
 endif()
+# Explicit path: a parent project may have its own CompilerSupport.cmake earlier in CMAKE_MODULE_PATH
+include(${PROJECT_SOURCE_DIR}/cmake/CompilerSupport.cmake)
+pflogger_check_compiler_support()
 
 if (WIN32)
   add_compile_definitions(_WIN32)
