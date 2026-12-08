@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `cmake/LFortran.cmake` with initial compiler flags for LFortran.
+
+### Fixed
+
+- Declare missing `integer :: ierror` in `cmake/support_for_mpi_alloc_mem_cptr.F90`.
+- Add missing `MPI_SUCCESS` imports and `public` declarations (`set_MPI_Get`, `set_MPI_Recv`, `set_MPI_Send`) in `src/MockMpi.F90`.
+
+### Changed
+
+- Add temporary LFortran workarounds in `src/FormatString.F90` (lfortran/lfortran#18947) and `src/LoggerManager.F90` (lfortran/lfortran#20129).
+
 ## [1.20.0] - 2026-12-03
 
 ### Removed support
