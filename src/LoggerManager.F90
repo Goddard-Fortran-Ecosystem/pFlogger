@@ -440,8 +440,7 @@ contains
       type(HandlerVectorIterator) :: iter
       type(HandlerPtrVectorIterator) :: iter_ptr
       class(AbstractHandler), pointer :: h
-      ! shortcut: lfortran/lfortran#20129 leaves vtable null when assigning type(T),pointer TBP result to class(T),pointer; restore `class(HandlerMap)` once fixed
-      type(HandlerMap), pointer :: hdlMapPtr
+      class(HandlerMap), pointer :: hdlMapPtr
       character(:), allocatable :: h_name
 
       existing_handlers => this%root_node%get_handlers()

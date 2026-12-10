@@ -14,11 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Declare missing `integer :: ierror` in `cmake/support_for_mpi_alloc_mem_cptr.F90`.
-- Add missing `MPI_SUCCESS` imports and `public` declarations (`set_MPI_Get`, `set_MPI_Recv`, `set_MPI_Send`) in `src/MockMpi.F90`.
-
-### Changed
-
-- Add temporary LFortran workarounds in `src/FormatString.F90` (lfortran/lfortran#18947) and `src/LoggerManager.F90` (lfortran/lfortran#20129).
+- Add missing `MPI_SUCCESS` imports, `public` declarations (`set_MPI_Get`, `set_MPI_Recv`, `set_MPI_Send`), and standard `c_loc(origin_addr)` for assumed-type `origin_addr` in `src/MockMpi.F90`.
 
 ## [1.20.0] - 2026-12-03
 

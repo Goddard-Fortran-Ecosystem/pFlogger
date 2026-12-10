@@ -66,8 +66,6 @@ contains
 
    function format_preparsed(parsed, dictionary, unusable, rc) result(string)
       use PFL_FormatTokenVector
-      ! shortcut: LFortran #18947 local `use PFL_FormatTokenVector` hides host-associated operator(==) from gFTL2_StringUnlimitedMap; remove once fixed
-      use gFTL2_StringUnlimitedMap, only: operator(==)
       character(len=:), allocatable :: string
       type (FormatParser), target, intent(in) :: parsed
       class(StringUnlimitedMap), target, intent(in) :: dictionary
