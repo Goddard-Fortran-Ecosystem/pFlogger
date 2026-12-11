@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Declare missing `integer :: ierror` in `cmake/support_for_mpi_alloc_mem_cptr.F90`.
 - Add missing `MPI_SUCCESS` imports, `public` declarations (`set_MPI_Get`, `set_MPI_Recv`, `set_MPI_Send`), and standard `c_loc(origin_addr)` for assumed-type `origin_addr` in `src/MockMpi.F90`.
+- Narrow `use pflogger` to `use pflogger, only: initialize` in `tests/init_tests.F90`.
+- Resolve implicit-`save` variable initialization warnings in `tests/` (mark constant test values `parameter` in `Test_FormatString.pf`, `Test_MpiCommConfig.pf`, and `Test_MpiFormatter.pf`; remove unused `buffer` variable in `Test_MpiLock.pf`).
 
 ## [1.20.0] - 2026-12-03
 
