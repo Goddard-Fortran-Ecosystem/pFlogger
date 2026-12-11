@@ -64,7 +64,7 @@ contains
       ! and the implementation is trivial extension.
       character(len=:), allocatable :: s
       type (StringUnlimitedMap) :: d
-      integer :: comm = 1
+      integer, parameter :: comm = 1
       
       call set_mpi_rank(3)
       call set_mpi_size(7)
@@ -87,7 +87,7 @@ contains
       ! and the implementation is trivial extension.
       character(len=:), allocatable :: s
       type (StringUnlimitedMap) :: d
-      integer :: comm = 1
+      integer, parameter :: comm = 1
       
       call set_mpi_rank(3)
       call set_mpi_size(7)

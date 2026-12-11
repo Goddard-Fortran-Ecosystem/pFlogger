@@ -10,7 +10,7 @@ subroutine pfunit_throw(file, line, message)
 end subroutine pfunit_throw
 
 subroutine init_tests()
-   use pflogger
+   use pflogger, only: initialize
    use PFL_Exception, only: set_throw_fptr
    implicit none
    external :: pfunit_throw

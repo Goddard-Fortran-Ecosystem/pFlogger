@@ -131,8 +131,8 @@ contains
       character(len=:), allocatable :: expected
       character(len=:), allocatable :: found
 
-      integer :: m(5) = [1,2,3,4,5]
-      real :: x(3) = [1.2,2.3,3.4]
+      integer, parameter :: m(5) = [1,2,3,4,5]
+      real, parameter :: x(3) = [1.2,2.3,3.4]
 
       found = formatString('%4(f3.1,1x)', make_arg_vector(wrapArray(x)))
       expected = '1.2 2.3 3.4'  ! note never has a trailing space
@@ -240,7 +240,7 @@ contains
       character(len=:), allocatable :: expected
       character(len=:), allocatable :: found
 
-      integer :: m(5) = [1,2,3,4,5]
+      integer, parameter :: m(5) = [1,2,3,4,5]
 
       found = formatString('%5(i1.1,:,"-")', make_arg_vector(wrapArray(m)))
       expected = '1-2-3-4-5'

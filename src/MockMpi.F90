@@ -8,6 +8,9 @@ module mpi
 
    public :: set_mpi_rank
    public :: set_mpi_size
+   public :: set_MPI_Get
+   public :: set_MPI_Recv
+   public :: set_MPI_Send
    public :: verify
 
    public :: MPI_COMM_WORLD
@@ -266,7 +269,11 @@ subroutine MPI_Get(origin_addr, origin_count, origin_datatype, target_rank, &
      type (c_ptr) :: loc
      logical, pointer :: buffer(:)
 #ifdef SUPPORT_FOR_C_LOC_ASSUMED_SIZE
+#ifdef SUPPORT_FOR_ASSUMED_TYPE
+     loc = c_loc(origin_addr)
+#else
      loc = c_loc(origin_addr(1))
+#endif
      call c_f_pointer(loc, buffer, [1])
      select case (mocker%mpi_get_call_count)
      case (1)
@@ -340,7 +347,7 @@ subroutine MPI_Alloc_mem(size, info, baseptr, ierror)
 end subroutine MPI_Alloc_mem
 
 subroutine MPI_Alloc_mem_cptr(size, info, baseptr, ierror)
-   use mpi, only: mocker, MPI_ADDRESS_KIND
+   use mpi, only: mocker, MPI_ADDRESS_KIND, MPI_SUCCESS
    use iso_c_binding, only: c_ptr, c_loc
    use iso_fortran_env, only: INT8
 
@@ -399,7 +406,7 @@ end subroutine MPI_Comm_dup
 
 
 subroutine MPI_Type_indexed(count, array_of_blocklengths, array_of_displacements, oldtype, newtype, ierror)
-   use mpi, only: mocker
+   use mpi, only: mocker, MPI_SUCCESS
    integer, intent(in) :: count
    integer, intent(in) :: array_of_blocklengths(*)
    integer, intent(in) :: array_of_displacements(*)
@@ -414,7 +421,7 @@ subroutine MPI_Type_indexed(count, array_of_blocklengths, array_of_displacements
 end subroutine MPI_Type_indexed
 
 subroutine MPI_Type_commit(datatype, ierror)
-   use mpi, only: mocker
+   use mpi, only: mocker, MPI_SUCCESS
    integer, intent(in) :: datatype
    integer, intent(out) :: ierror
 
@@ -425,7 +432,7 @@ end subroutine MPI_Type_commit
 
 
 subroutine MPI_Type_extent(datatype, extent, ierror)
-   use mpi, only: mocker
+   use mpi, only: mocker, MPI_SUCCESS
    integer, intent(in) :: datatype
    integer, intent(out) :: extent
    integer, intent(out) :: ierror
