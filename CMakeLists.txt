@@ -54,7 +54,7 @@ find_package (PFUNIT QUIET)
 #-----------------------------------
 include(${CMAKE_Fortran_COMPILER_ID} RESULT_VARIABLE found)
 if(NOT found)
-  message( FATAL_ERROR "Unrecognized Fortran compiler. Please use Intel (ifort), GCC (gfortran), or NAG (nagfor).")
+  message(FATAL_ERROR "Unrecognized Fortran compiler (${CMAKE_Fortran_COMPILER_ID}). See README.md for supported compilers.")
 endif()
 # Explicit path: a parent project may have its own CompilerSupport.cmake earlier in CMAKE_MODULE_PATH
 include(${PROJECT_SOURCE_DIR}/cmake/CompilerSupport.cmake)
