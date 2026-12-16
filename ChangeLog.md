@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add `cmake/LFortran.cmake` with initial compiler flags for LFortran.
+- Enable LFortran CI in `.github/workflows/main.yml`.
 
 ### Fixed
 

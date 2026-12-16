@@ -24,3 +24,4 @@ jobs:
       mpi: true
       # NVHPC cannot compile yaFyaml_ConfigBuilder.F90 (S-1232 generic TBP resolution)
       nvidia: false
+      lfortran: true
