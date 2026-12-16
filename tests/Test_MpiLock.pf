@@ -20,7 +20,6 @@ contains
       integer, parameter :: LOCK_TAG = 10
 
       integer :: comm, ierr
-      integer :: buffer = 1
       integer :: status(MPI_STATUS_SIZE)
       logical :: flag
       
@@ -46,7 +45,6 @@ contains
       integer, parameter :: LOCK_TAG = 10
 
       integer :: comm, ierr
-      integer :: buffer = 1
       integer :: status(MPI_STATUS_SIZE)
       logical :: flag
       
@@ -71,7 +69,6 @@ contains
       integer, parameter :: LOCK_TAG = 10
 
       integer :: comm, ierr
-      integer :: buffer = 1
       integer :: status(MPI_STATUS_SIZE)
       logical :: flag
       
@@ -98,7 +95,6 @@ contains
       integer, parameter :: LOCK_TAG = 10
 
       integer :: comm, ierr
-      integer :: buffer = 1
       integer :: status(MPI_STATUS_SIZE)
       logical :: flag
       

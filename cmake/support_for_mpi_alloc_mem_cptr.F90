@@ -5,6 +5,7 @@ program main
 
    integer(kind=INT64) :: sz
    type (c_ptr) :: ptr
+   integer :: ierror
    
    call MPI_Alloc_mem(sz, MPI_INFO_NULL, ptr, ierror)
    
