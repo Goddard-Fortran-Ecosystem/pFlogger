@@ -28,7 +28,7 @@ contains
       type (MpiFormatter) :: f
       type (LogRecord) :: rec
 
-      integer :: comm = 1 ! not really used due to mock
+      integer, parameter :: comm = 1 ! not really used due to mock
       
       call initLogRecord(rec, 'A', INFO, 'message')
 
@@ -48,7 +48,7 @@ contains
      type (MpiFormatter) :: f
       type (LogRecord) :: rec
 
-      integer :: comm = 1 ! not really used due to mock
+      integer, parameter :: comm = 1 ! not really used due to mock
       
       call initLogRecord(rec, 'A', INFO, 'message')
 
@@ -68,7 +68,7 @@ contains
       type (MpiFormatter) :: f
       type (LogRecord) :: rec
 
-      integer :: comm = 1 ! not really used due to mock
+      integer, parameter :: comm = 1 ! not really used due to mock
       
       call initLogRecord(rec, 'A', INFO, 'message')
 
@@ -88,7 +88,7 @@ contains
       type (LogRecord) :: rec
 
       character(len=:), allocatable :: fmt
-      integer :: comm = 1 ! not really used due to mock
+      integer, parameter :: comm = 1 ! not really used due to mock
       
       call initLogRecord(rec, 'A', INFO, 'message')
 
